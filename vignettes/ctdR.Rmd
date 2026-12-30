@@ -95,7 +95,7 @@ ctdR is part of Bioconductor since release 3.24 and requires R 4.6 or later.
 ## From GitHub (latest development version)
 
     # install.packages("devtools")
-    devtools::install_github("drake69/ctdR")
+    devtools::install_github("corsaro-lab/ctdR")
 
 # Quick start
 

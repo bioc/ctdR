@@ -9,7 +9,7 @@ bibentry(
   # move, and a citation that names the wrong version defeats its own
   # purpose.
   note     = paste("R package version", meta$Version),
-  url      = "https://github.com/drake69/ctdR",
+  url      = "https://github.com/corsaro-lab/ctdR",
   # Concept DOI: it resolves to the most recent deposit rather than to
   # one version, which is what a reader following a citation wants.
   doi      = "10.5281/zenodo.19344200",
@@ -19,7 +19,7 @@ bibentry(
     "from the Comparative Toxicogenomics Database. ",
     "R package version ", meta$Version, ". ",
     "doi: 10.5281/zenodo.19344200. ",
-    "https://github.com/drake69/ctdR"
+    "https://github.com/corsaro-lab/ctdR"
   )
 )
 
