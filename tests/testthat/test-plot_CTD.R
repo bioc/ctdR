@@ -248,8 +248,11 @@ test_that("each method is plotted on its own measure of effect", {
 # Returns the character vector of axis labels.
 .chemical_axis_text <- function(plot_object, axis_name) {
     panel_layout <- ggplot2::ggplot_build(plot_object)$layout
-    chemical_scale <- if (axis_name == "y") panel_layout$panel_scales_y[[1]] else
+    chemical_scale <- if (axis_name == "y") {
+        panel_layout$panel_scales_y[[1]]
+    } else {
         panel_layout$panel_scales_x[[1]]
+    }
     chemical_scale$get_labels()
 }
 
