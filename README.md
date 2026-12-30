@@ -2,27 +2,27 @@
 
 <!-- badges: start -->
 [![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
-[![R-CMD-check](https://github.com/drake69/ctdR/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main)](https://github.com/drake69/ctdR/actions/workflows/R-CMD-check.yaml)
-[![test-coverage](https://github.com/drake69/ctdR/actions/workflows/test-coverage.yaml/badge.svg?branch=main)](https://github.com/drake69/ctdR/actions/workflows/test-coverage.yaml)
-[![Codecov](https://codecov.io/gh/drake69/ctdR/branch/main/graph/badge.svg)](https://codecov.io/gh/drake69/ctdR)
-[![security-scan](https://github.com/drake69/ctdR/actions/workflows/security.yaml/badge.svg?branch=main)](https://github.com/drake69/ctdR/actions/workflows/security.yaml)
+[![R-CMD-check](https://github.com/corsaro-lab/ctdR/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main)](https://github.com/corsaro-lab/ctdR/actions/workflows/R-CMD-check.yaml)
+[![test-coverage](https://github.com/corsaro-lab/ctdR/actions/workflows/test-coverage.yaml/badge.svg?branch=main)](https://github.com/corsaro-lab/ctdR/actions/workflows/test-coverage.yaml)
+[![Codecov](https://codecov.io/gh/corsaro-lab/ctdR/branch/main/graph/badge.svg)](https://codecov.io/gh/corsaro-lab/ctdR)
+[![security-scan](https://github.com/corsaro-lab/ctdR/actions/workflows/security.yaml/badge.svg?branch=main)](https://github.com/corsaro-lab/ctdR/actions/workflows/security.yaml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19344200.svg)](https://doi.org/10.5281/zenodo.19344200)
 [![Bioconductor downloads](https://bioconductor.org/shields/downloads/devel/ctdR.svg)](https://bioconductor.org/packages/stats/bioc/ctdR/)
 [![Bioconductor build (devel)](https://bioconductor.org/shields/build/devel/bioc/ctdR.svg)](https://bioconductor.org/checkResults/devel/bioc-LATEST/ctdR/)
-[![GitHub issues](https://img.shields.io/github/issues/drake69/ctdR)](https://github.com/drake69/ctdR/issues)
-[![GitHub stars](https://img.shields.io/github/stars/drake69/ctdR)](https://github.com/drake69/ctdR/stargazers)
-[![GitHub last commit](https://img.shields.io/github/last-commit/drake69/ctdR)](https://github.com/drake69/ctdR/commits/main)
+[![GitHub issues](https://img.shields.io/github/issues/corsaro-lab/ctdR)](https://github.com/corsaro-lab/ctdR/issues)
+[![GitHub stars](https://img.shields.io/github/stars/corsaro-lab/ctdR)](https://github.com/corsaro-lab/ctdR/stargazers)
+[![GitHub last commit](https://img.shields.io/github/last-commit/corsaro-lab/ctdR)](https://github.com/corsaro-lab/ctdR/commits/main)
 [![R version](https://img.shields.io/badge/R-%3E%3D%204.6-blue.svg)](https://www.r-project.org/)
 [![Bioconductor dependencies](https://img.shields.io/badge/Bioconductor-dependencies-green.svg)](https://www.bioconductor.org/)
-[![Documentation](https://img.shields.io/badge/docs-pkgdown-blue.svg)](https://luigicorsaro.com/ctdR/)
+[![Documentation](https://img.shields.io/badge/docs-pkgdown-blue.svg)](https://corsaro-lab.github.io/ctdR/)
 <!-- badges: end -->
 
 **ctdR** is an R package that identifies chemicals significantly associated with a set of genes using data from the [Comparative Toxicogenomics Database (CTD)](https://ctdbase.org).
 
-> 📖 **Documentation, tutorials & function reference**: **[luigicorsaro.com/ctdR](https://luigicorsaro.com/ctdR/)** — full package website with articles and examples.
+> 📖 **Documentation, tutorials & function reference**: **[corsaro-lab.github.io/ctdR](https://corsaro-lab.github.io/ctdR/)**: full package website with articles and examples.
 
-> ⭐ **Find ctdR useful?** [**Star it on GitHub**](https://github.com/drake69/ctdR/stargazers) — it takes one second and helps other researchers discover the package.
+> ⭐ **Find ctdR useful?** [**Star it on GitHub**](https://github.com/corsaro-lab/ctdR/stargazers). It takes one second and helps other researchers discover the package.
 
 > ✅ **Bioconductor status**: part of **[Bioconductor 3.24](https://bioconductor.org/packages/ctdR/)** since its release, installable with `BiocManager::install("ctdR")` (instructions below).
 
@@ -92,7 +92,7 @@ BiocManager::install("ctdR")
 
 ```r
 # install.packages("devtools")
-devtools::install_github("drake69/ctdR")
+devtools::install_github("corsaro-lab/ctdR")
 ```
 
 ## Quick Start
@@ -360,7 +360,7 @@ The **security-scan** workflow runs on every push/PR and weekly, and includes fo
 
 ## Contributing
 
-Contributions are welcome! Please open an [issue](https://github.com/drake69/ctdR/issues) or submit a pull request.
+Contributions are welcome! Please open an [issue](https://github.com/corsaro-lab/ctdR/issues) or submit a pull request.
 
 ## Citation
 
@@ -369,7 +369,7 @@ If you use ctdR in your research, please cite:
 ```
 Corsaro L (2026). ctdR: Enrichment Analysis of Chemical-Gene Interactions
 from the Comparative Toxicogenomics Database. R package version 0.99.2.
-doi: 10.5281/zenodo.19344200. https://github.com/drake69/ctdR
+doi: 10.5281/zenodo.19344200. https://github.com/corsaro-lab/ctdR
 ```
 
 Additionally, please cite CTD as required by their [Terms of Service](https://ctdbase.org/about/legal.jsp):
@@ -380,7 +380,7 @@ Additionally, please cite CTD as required by their [Terms of Service](https://ct
 
 ## ⭐ If you find ctdR useful, please star the repo
 
-A star helps other researchers discover the package and lets us see who's using it. Click the ⭐ at the [top of the GitHub page](https://github.com/drake69/ctdR/stargazers) — it takes one second and means a lot.
+A star helps other researchers discover the package and lets us see who's using it. Click the ⭐ at the [top of the GitHub page](https://github.com/corsaro-lab/ctdR/stargazers). It takes one second and means a lot.
 
 ## License
 

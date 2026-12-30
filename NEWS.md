@@ -1,3 +1,13 @@
+# Changes in version 1.1.2
+
+## Infrastructure
+
+* The source repository moved from `github.com/drake69/ctdR` to
+  `github.com/corsaro-lab/ctdR`, and the package website from
+  `luigicorsaro.com/ctdR/` to `corsaro-lab.github.io/ctdR/`. `DESCRIPTION`,
+  the citation, the README badges and the installation instructions point
+  to the new addresses. GitHub redirects the old repository address.
+
 # Changes in version 1.1.1
 
 ## Documentation
