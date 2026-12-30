@@ -4,7 +4,7 @@
 \alias{plot_CTD}
 \title{Plot Chemical Enrichment Results}
 \usage{
-plot_CTD(results, type = "bar", n = 20, title = NULL)
+plot_CTD(results, type = "bar", n = 20, title = NULL, max_label_chars = NULL)
 }
 \arguments{
 \item{results}{A data frame, a numeric matrix, or a
@@ -20,6 +20,14 @@ score variance across samples for GSVA matrices.}
 
 \item{title}{Character. Plot title. If \code{NULL} (default), a title is
 generated automatically based on the detected method.}
+
+\item{max_label_chars}{Integer or \code{NULL}. Longest chemical name
+shown on the axis, in characters. A longer name is cut and closed
+with three dots, which count towards the limit, so the smallest
+value accepted is 4. \code{NULL} (default) shows every name in full.
+Only the axis labels change: the chemicals plotted, their order and
+their values stay the same. Systematic CTD names run to seventy
+characters and can take most of the width of the plot.}
 }
 \value{
 A \code{ggplot2} object.
@@ -60,6 +68,9 @@ genes <- data.frame(
 ora_results <- enrichment_CTD(genes, method = "ORA")
 plot_CTD(ora_results, type = "bar")
 plot_CTD(ora_results, type = "dot")
+
+# Long chemical names can be cut on the axis
+plot_CTD(ora_results, type = "bar", max_label_chars = 12)
 
 # GSVA scores: the heatmap accepts either the score matrix or the
 # SummarizedExperiment that enrichment_CTD() returns for an SE input.

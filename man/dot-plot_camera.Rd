@@ -4,7 +4,7 @@
 \alias{.plot_camera}
 \title{Plot CAMERA enrichment results}
 \usage{
-.plot_camera(results, type, n, title)
+.plot_camera(results, type, n, title, max_label_chars = NULL)
 }
 \arguments{
 \item{results}{Data frame of CAMERA results, as returned by
@@ -17,6 +17,10 @@
 sorting by \code{PValueAdjusted} ascending.}
 
 \item{title}{Character. Plot title.}
+
+\item{max_label_chars}{Integer or \code{NULL}. Longest chemical name
+shown on the axis, in characters, the closing three dots included;
+\code{NULL} shows every name in full.}
 }
 \value{
 A \code{ggplot} object.

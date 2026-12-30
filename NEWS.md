@@ -1,3 +1,14 @@
+# Changes in version 1.1.3
+
+## New features
+
+* `plot_CTD()` gains a `max_label_chars` argument. Chemical names longer
+  than the limit are cut on the axis and closed with three dots, so the
+  systematic names of CTD no longer take the width of the plot. The
+  default, `NULL`, shows every name in full, as before. Only the axis
+  labels change: the chemicals plotted, their order and their values are
+  the same.
+
 # Changes in version 1.1.2
 
 ## Infrastructure

@@ -223,3 +223,104 @@ test_that("each method is plotted on its own measure of effect", {
     expect_error(plot_CTD(ora[, setdiff(colnames(ora), "FoldEnrichment")]),
         "FoldEnrichment' is missing")
 })
+
+# Why: the label limit is tested on tables with one long systematic name,
+# the case the argument exists for.
+# Args: chemical_names, character vector of the names to put in the table.
+# Returns a minimal ORA result table with one row per name.
+.ora_table_with_names <- function(chemical_names) {
+    row_count <- length(chemical_names)
+    data.frame(
+        ChemicalID = paste0("D", seq_len(row_count)),
+        ChemicalName = chemical_names,
+        PValue = seq(0.001, 0.01, length.out = row_count),
+        PValueAdjusted = seq(0.005, 0.05, length.out = row_count),
+        FoldEnrichment = seq(5, 2, length.out = row_count),
+        Count = seq_len(row_count),
+        stringsAsFactors = FALSE
+    )
+}
+
+# Why: the labels are set on the scale, so the test reads what the built
+# plot would print on its chemical axis.
+# Args: plot_object, a ggplot returned by plot_CTD();
+#       axis_name, "x" or "y", the discrete axis that lists chemicals.
+# Returns the character vector of axis labels.
+.chemical_axis_text <- function(plot_object, axis_name) {
+    panel_layout <- ggplot2::ggplot_build(plot_object)$layout
+    chemical_scale <- if (axis_name == "y") {
+        panel_layout$panel_scales_y[[1]]
+    } else {
+        panel_layout$panel_scales_x[[1]]
+    }
+    chemical_scale$get_labels()
+}
+
+long_name <- paste0("4-(5-benzo(1,3)dioxol-5-yl-4-pyridin-2-yl-",
+    "1H-imidazol-2-yl)benzamide")
+
+test_that("max_label_chars cuts long names and leaves short ones", {
+    skip_if_not_installed("ggplot2")
+    ora_df <- .ora_table_with_names(c("Nickel", long_name, "Tretinoin"))
+
+    bar_labels <- .chemical_axis_text(
+        plot_CTD(ora_df, type = "bar", max_label_chars = 25), "x")
+    dot_labels <- .chemical_axis_text(
+        plot_CTD(ora_df, type = "dot", max_label_chars = 25), "y")
+
+    expect_setequal(bar_labels,
+        c("Nickel", "4-(5-benzo(1,3)dioxol-...", "Tretinoin"))
+    expect_setequal(dot_labels, bar_labels)
+    expect_true(all(nchar(bar_labels) <= 25))
+})
+
+test_that("the default shows every name in full", {
+    skip_if_not_installed("ggplot2")
+    ora_df <- .ora_table_with_names(c("Nickel", long_name))
+
+    expect_true(long_name %in%
+        .chemical_axis_text(plot_CTD(ora_df, type = "bar"), "x"))
+})
+
+test_that("max_label_chars applies to CAMERA and GSVA plots", {
+    skip_if_not_installed("ggplot2")
+    camera_df <- data.frame(
+        ChemicalID = c("D1", "D2"),
+        ChemicalName = c("Nickel", long_name),
+        GeneSetSize = c(10L, 20L),
+        Direction = c("Up", "Down"),
+        PValue = c(0.001, 0.01),
+        PValueAdjusted = c(0.005, 0.03),
+        stringsAsFactors = FALSE
+    )
+    gsva_scores <- matrix(c(0.5, -0.5, 0.2, -0.1, 0.3, 0.4), nrow = 2,
+        dimnames = list(c("Nickel", long_name), paste0("S", 1:3)))
+
+    camera_labels <- .chemical_axis_text(
+        plot_CTD(camera_df, type = "bar", max_label_chars = 10), "x")
+    gsva_labels <- .chemical_axis_text(
+        plot_CTD(gsva_scores, max_label_chars = 10), "y")
+
+    expect_setequal(camera_labels, c("Nickel", "4-(5-be..."))
+    expect_setequal(gsva_labels, c("Nickel", "4-(5-be..."))
+})
+
+test_that("names that become the same label warn and stay on separate rows", {
+    skip_if_not_installed("ggplot2")
+    ora_df <- .ora_table_with_names(
+        c(paste0(long_name, " A"), paste0(long_name, " B")))
+
+    expect_warning(
+        shortened_plot <- plot_CTD(ora_df, type = "bar", max_label_chars = 20),
+        "share the same axis label")
+    expect_length(.chemical_axis_text(shortened_plot, "x"), 2L)
+})
+
+test_that("an invalid max_label_chars is rejected", {
+    ora_df <- .ora_table_with_names(c("Nickel", "Tretinoin"))
+
+    expect_error(plot_CTD(ora_df, max_label_chars = 3), "max_label_chars")
+    expect_error(plot_CTD(ora_df, max_label_chars = "10"), "max_label_chars")
+    expect_error(plot_CTD(ora_df, max_label_chars = c(10, 20)),
+        "max_label_chars")
+})
