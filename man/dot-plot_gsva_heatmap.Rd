@@ -4,7 +4,7 @@
 \alias{.plot_gsva_heatmap}
 \title{Plot GSVA scores as a sample x chemical heatmap}
 \usage{
-.plot_gsva_heatmap(scores, n, title)
+.plot_gsva_heatmap(scores, n, title, max_label_chars = NULL)
 }
 \arguments{
 \item{scores}{Numeric matrix of GSVA scores with chemicals in rows
@@ -14,6 +14,10 @@ and samples in columns.}
 score variance across samples.}
 
 \item{title}{Character. Plot title.}
+
+\item{max_label_chars}{Integer or \code{NULL}. Longest chemical name
+shown on the axis, in characters, the closing three dots included;
+\code{NULL} shows every name in full.}
 }
 \value{
 A \code{ggplot} object.
